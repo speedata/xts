@@ -9,6 +9,17 @@ weight: 60
 
 All user visible changes of XTS, newest first. The version at the top may not be released yet.
 
+## 0.1.21 (2026-11-30)
+
+- **CJK fonts in OpenType/CFF format render completely.**<br>
+  Fonts with a CID-keyed CFF table, such as Source Han Sans or the OTF versions of Noto Sans CJK, lost glyphs or showed garbled ones, also in Latin text set with them, and some viewers reported a broken file. They are now embedded with their Font DICTs and subroutines intact.
+- **Variable OpenType/CFF fonts show their text.**<br>
+  A variable font with CFF2 outlines (an `.otf` such as Source Serif 4 Variable or the variable Noto CJK fonts) was embedded without its glyphs: the text took up space but was invisible. Such a font now works like a variable TrueType font; in HTML content every weight and `font-variation-settings` value in use is embedded as a static instance.
+- **Text in a variable font gets the widths of its weight at the end of words.**<br>
+  In HTML content the last glyph of each word in a variable font, and the space after it, kept the width of the font's default instance, so words at other weights were set slightly too tight or too loose. All glyphs now get the advances of the instance in use, and the PDF declares those widths, so text extraction keeps the words together.
+- **Shaping follows HarfBuzz more closely for Indic scripts, Mongolian and Phags-pa.**<br>
+  A Ra with virama at the end of a Devanagari syllable no longer becomes a reph when no consonant follows. Mongolian and Phags-pa are shaped with the Universal Shaping Engine, as in HarfBuzz, and the scripts shaped with it now apply automatic fractions, the substitutions of a variable font's design variations (`rvrn`) and features set with `font-feature-settings`.
+
 ## 0.1.20 (2026-11-27)
 
 - **xts watch frees the memory of each run again.**<br>

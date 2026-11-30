@@ -24,6 +24,18 @@
 -->
 <changelog xmlns="urn:speedata.de:2014/changelog">
   <chapter version="0.1">
+    <entry version="0.1.21" date="2026-11-30">
+      <en summary="CJK fonts in OpenType/CFF format render completely.">Fonts with a CID-keyed CFF table, such as Source Han Sans or the OTF versions of Noto Sans CJK, lost glyphs or showed garbled ones, also in Latin text set with them, and some viewers reported a broken file. They are now embedded with their Font DICTs and subroutines intact.</en>
+    </entry>
+    <entry version="0.1.21" date="2026-11-30">
+      <en summary="Variable OpenType/CFF fonts show their text.">A variable font with CFF2 outlines (an <tt>.otf</tt> such as Source Serif 4 Variable or the variable Noto CJK fonts) was embedded without its glyphs: the text took up space but was invisible. Such a font now works like a variable TrueType font; in HTML content every weight and <tt>font-variation-settings</tt> value in use is embedded as a static instance.</en>
+    </entry>
+    <entry version="0.1.21" date="2026-11-30">
+      <en summary="Text in a variable font gets the widths of its weight at the end of words.">In HTML content the last glyph of each word in a variable font, and the space after it, kept the width of the font's default instance, so words at other weights were set slightly too tight or too loose. All glyphs now get the advances of the instance in use, and the PDF declares those widths, so text extraction keeps the words together.</en>
+    </entry>
+    <entry version="0.1.21" date="2026-11-30">
+      <en summary="Shaping follows HarfBuzz more closely for Indic scripts, Mongolian and Phags-pa.">A Ra with virama at the end of a Devanagari syllable no longer becomes a reph when no consonant follows. Mongolian and Phags-pa are shaped with the Universal Shaping Engine, as in HarfBuzz, and the scripts shaped with it now apply automatic fractions, the substitutions of a variable font's design variations (<tt>rvrn</tt>) and features set with <tt>font-feature-settings</tt>.</en>
+    </entry>
     <entry version="0.1.20" date="2026-11-27">
       <en summary="xts watch frees the memory of each run again.">Since 0.1.19 every document stayed in memory after its run through a cache of the word spaces, so <tt>xts watch</tt> grew with each rerun. The cache now lives with the font and goes away with the document.</en>
     </entry>
