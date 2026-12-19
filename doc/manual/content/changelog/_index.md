@@ -9,6 +9,25 @@ weight: 60
 
 All user visible changes of XTS, newest first. The version at the top may not be released yet.
 
+## 0.1.22 (2026-12-19)
+
+- **Long tables in HTML content no longer lose rows.**<br>
+  In a `<Flow>`, a table in HTML content that stood in a block with a border or background, in nested containers or in a list item, or that had a border or background of its own, was set in one piece: it left the frame before it partly empty, and the rows past the end of the next one were lost. Such a table now breaks between its rows, with its header and footer rows repeated and the rows a `rowspan` joins kept together, and the box around it goes on in the next frame.
+- **A table with a rowspan no longer stops the run.**<br>
+  A table crashed the program when the cells beside a `rowspan` made it wider than the cells of any single row, or when a `rowspan` went past the last row, in `<Table>` as well as in HTML content. A `rowspan` now ends with the table head, the table foot or the rows between them, as in HTML, and a `colspan` ends before a cell that reaches down from a row above.
+- **A long table starts below its heading.**<br>
+  A block with `break-after: avoid` in a `<Flow>` moved to the next frame together with a following table that did not fit as a whole, and left the rest of the frame empty. The table now starts below the heading when its head and its first row fit there. With `break-inside: avoid` a table in HTML content goes to the next frame as a whole, if it fits there, and takes the heading along.
+- **HTML tables with a thead or tfoot show their border and background.**<br>
+  In HTML content the background and the padding of a `<table>`, and with `border-collapse: separate` its border, were left out when the table had a `<thead>` or `<tfoot>`. They are now drawn, in every frame the table runs through.
+- **More CSS properties work on blocks in HTML table cells.**<br>
+  In HTML content a block with `lang`, `height`, `break-inside`, `opacity` or `-bag-bookmark` in a table cell stopped the run with the message “Unknown setting”. These blocks are now set, and `height` and `opacity` have an effect there.
+- **PDF/UA: text that runs into a frame of another width is tagged once.**<br>
+  In HTML content everything that was set again for a frame or page of another width was in the structure tree twice, once without content but with its text, so a screen reader could read it twice. It now keeps its one structure element.
+- **Hyphenated words keep their contextual letter forms.**<br>
+  A word broken at a hyphen is now shaped with its context on both sides of the break, so a font with contextual alternates, such as the capital sharp s of Cormorant Garamond, shows the right form at the end of the line and at the start of the next. A soft hyphen in a word that is not broken there no longer takes away the kerning and the ligatures around it, so such a word may become slightly narrower.
+- **Rules after an `@import` in a stylesheet are kept.**<br>
+  In a stylesheet with a comment or a blank line before an `@import`, the at-rule after it, a `@font-face` for example, was dropped. It is now read, and imported stylesheets apply in the order they are written.
+
 ## 0.1.21 (2026-11-30)
 
 - **CJK fonts in OpenType/CFF format render completely.**<br>

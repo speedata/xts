@@ -24,6 +24,30 @@
 -->
 <changelog xmlns="urn:speedata.de:2014/changelog">
   <chapter version="0.1">
+    <entry version="0.1.22" date="2026-12-19">
+      <en summary="Long tables in HTML content no longer lose rows.">In a <tt>&lt;Flow&gt;</tt>, a table in HTML content that stood in a block with a border or background, in nested containers or in a list item, or that had a border or background of its own, was set in one piece: it left the frame before it partly empty, and the rows past the end of the next one were lost. Such a table now breaks between its rows, with its header and footer rows repeated and the rows a <tt>rowspan</tt> joins kept together, and the box around it goes on in the next frame.</en>
+    </entry>
+    <entry version="0.1.22" date="2026-12-19">
+      <en summary="A table with a rowspan no longer stops the run.">A table crashed the program when the cells beside a <tt>rowspan</tt> made it wider than the cells of any single row, or when a <tt>rowspan</tt> went past the last row, in <tt>&lt;Table&gt;</tt> as well as in HTML content. A <tt>rowspan</tt> now ends with the table head, the table foot or the rows between them, as in HTML, and a <tt>colspan</tt> ends before a cell that reaches down from a row above.</en>
+    </entry>
+    <entry version="0.1.22" date="2026-12-19">
+      <en summary="A long table starts below its heading.">A block with <tt>break-after: avoid</tt> in a <tt>&lt;Flow&gt;</tt> moved to the next frame together with a following table that did not fit as a whole, and left the rest of the frame empty. The table now starts below the heading when its head and its first row fit there. With <tt>break-inside: avoid</tt> a table in HTML content goes to the next frame as a whole, if it fits there, and takes the heading along.</en>
+    </entry>
+    <entry version="0.1.22" date="2026-12-19">
+      <en summary="HTML tables with a thead or tfoot show their border and background.">In HTML content the background and the padding of a <tt>&lt;table&gt;</tt>, and with <tt>border-collapse: separate</tt> its border, were left out when the table had a <tt>&lt;thead&gt;</tt> or <tt>&lt;tfoot&gt;</tt>. They are now drawn, in every frame the table runs through.</en>
+    </entry>
+    <entry version="0.1.22" date="2026-12-19">
+      <en summary="More CSS properties work on blocks in HTML table cells.">In HTML content a block with <tt>lang</tt>, <tt>height</tt>, <tt>break-inside</tt>, <tt>opacity</tt> or <tt>-bag-bookmark</tt> in a table cell stopped the run with the message “Unknown setting”. These blocks are now set, and <tt>height</tt> and <tt>opacity</tt> have an effect there.</en>
+    </entry>
+    <entry version="0.1.22" date="2026-12-19">
+      <en summary="PDF/UA: text that runs into a frame of another width is tagged once.">In HTML content everything that was set again for a frame or page of another width was in the structure tree twice, once without content but with its text, so a screen reader could read it twice. It now keeps its one structure element.</en>
+    </entry>
+    <entry version="0.1.22" date="2026-12-19">
+      <en summary="Hyphenated words keep their contextual letter forms.">A word broken at a hyphen is now shaped with its context on both sides of the break, so a font with contextual alternates, such as the capital sharp s of Cormorant Garamond, shows the right form at the end of the line and at the start of the next. A soft hyphen in a word that is not broken there no longer takes away the kerning and the ligatures around it, so such a word may become slightly narrower.</en>
+    </entry>
+    <entry version="0.1.22" date="2026-12-19">
+      <en summary="Rules after an @import in a stylesheet are kept.">In a stylesheet with a comment or a blank line before an <tt>@import</tt>, the at-rule after it, a <tt>@font-face</tt> for example, was dropped. It is now read, and imported stylesheets apply in the order they are written.</en>
+    </entry>
     <entry version="0.1.21" date="2026-11-30">
       <en summary="CJK fonts in OpenType/CFF format render completely.">Fonts with a CID-keyed CFF table, such as Source Han Sans or the OTF versions of Noto Sans CJK, lost glyphs or showed garbled ones, also in Latin text set with them, and some viewers reported a broken file. They are now embedded with their Font DICTs and subroutines intact.</en>
     </entry>
