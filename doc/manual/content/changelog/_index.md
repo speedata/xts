@@ -9,6 +9,11 @@ weight: 60
 
 All user visible changes of XTS, newest first. The version at the top may not be released yet.
 
+## 0.1.23 (2026-12-19)
+
+- **HTML form controls become form fields of the PDF.**<br>
+  In HTML content `<input>`, `<select>` and `<textarea>` are now fields that can be filled in in a PDF viewer, with the name, the value and the size of the control and styled with CSS. Before, an `<input>` was left out and a `<select>` showed all its options in a row. With `appearance: none` a control is a box with its value and not a field. PDF/UA requires a `<label>` or an `aria-label` for every control, and PDF/X has no form fields.
+
 ## 0.1.22 (2026-12-19)
 
 - **Long tables in HTML content no longer lose rows.**<br>

@@ -24,6 +24,9 @@
 -->
 <changelog xmlns="urn:speedata.de:2014/changelog">
   <chapter version="0.1">
+    <entry version="0.1.23" date="2026-12-19">
+      <en summary="HTML form controls become form fields of the PDF.">In HTML content <tt>&lt;input&gt;</tt>, <tt>&lt;select&gt;</tt> and <tt>&lt;textarea&gt;</tt> are now fields that can be filled in in a PDF viewer, with the name, the value and the size of the control and styled with CSS. Before, an <tt>&lt;input&gt;</tt> was left out and a <tt>&lt;select&gt;</tt> showed all its options in a row. With <tt>appearance: none</tt> a control is a box with its value and not a field. PDF/UA requires a <tt>&lt;label&gt;</tt> or an <tt>aria-label</tt> for every control, and PDF/X has no form fields.</en>
+    </entry>
     <entry version="0.1.22" date="2026-12-19">
       <en summary="Long tables in HTML content no longer lose rows.">In a <tt>&lt;Flow&gt;</tt>, a table in HTML content that stood in a block with a border or background, in nested containers or in a list item, or that had a border or background of its own, was set in one piece: it left the frame before it partly empty, and the rows past the end of the next one were lost. Such a table now breaks between its rows, with its header and footer rows repeated and the rows a <tt>rowspan</tt> joins kept together, and the box around it goes on in the next frame.</en>
     </entry>
