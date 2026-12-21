@@ -9,6 +9,25 @@ weight: 60
 
 All user visible changes of XTS, newest first. The version at the top may not be released yet.
 
+## 0.1.24 (2026-12-21)
+
+- **In HTML content an em in a margin refers to the element's own font size.**<br>
+  An `em` in CSS refers to the font size of the element itself, except in `font-size`, where it refers to the parent's. Margins, paddings, borders, `text-indent`, `letter-spacing`, `word-spacing`, `line-height` and tab stops used the parent's size instead, so a heading with `font-size: 2em; margin-top: .67em` got the space of a heading half its size. Headings and other elements with a font size of their own now get more or less space above and below them, as in a browser.
+- **A spot color no longer embeds a color profile.**<br>
+  A document with a color defined as `model="spotcolor"` loaded the default ICC profile and wrote it as the alternate color space of the spot color, which made the PDF about 1.8 MB larger. The alternate is now DeviceCMYK, or the CMYK output profile when the document has one, as under PDF/X. This also applies to the registration color of crop marks.
+- **Every page has a resource dictionary.**<br>
+  A page with nothing but rules, boxes or vector graphics, without text and images, had no `/Resources` entry, which ISO 32000 requires. veraPDF reported that, and the colors on such a page counted as undefined under PDF/A and PDF/UA.
+- **SVG images draw use elements and clip paths.**<br>
+  In an SVG image `<use>` elements and `clip-path` were ignored, so drawings with reused shapes or clipped parts came out incomplete, for example an SVG that a converter made from a PDF page. Both are drawn now. `<symbol>` and text in a `<clipPath>` are not supported.
+- **An SVG file can be the background image of a page.**<br>
+  In the CSS of a document `@page { background-image: url(letterhead.svg) }` stopped with the error "unknown format"; only PDF and raster images worked. SVG files are now drawn on the sheet like a PDF, and SVG colors that name an `@-bag-color` take that color.
+- **Page margin boxes combine the declarations of several `@page` rules.**<br>
+  A margin box such as `@top-left` declared in two `@page` rules took only the declarations of the last rule. They now cascade like the declarations of an element, so a page rule for a master page or for `:first` inherits the styling of the box from the general `@page` rule and changes only what it sets.
+- **Padding on a page margin box moves its content.**<br>
+  The padding of a margin box was added around the box instead of inside it, so the text did not move and the box grew into the page area. The content of a margin box now sits inside its padding, for example `@top-left { vertical-align: bottom; padding-bottom: 14mm }` lifts the text 14mm above the bottom of the margin.
+- **The footer of an HTML table split over pages is tagged on the last page.**<br>
+  Under PDF/UA every footer of a table in HTML content that ran over several pages was an untagged copy, also the one after the last row, so assistive technology following the structure tree could not reach the footer text. The footer on the last page now carries the tags; the repeated ones before a page break stay artifacts. The layout does not change.
+
 ## 0.1.23 (2026-12-19)
 
 - **HTML form controls become form fields of the PDF.**<br>

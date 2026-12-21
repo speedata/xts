@@ -24,6 +24,30 @@
 -->
 <changelog xmlns="urn:speedata.de:2014/changelog">
   <chapter version="0.1">
+    <entry version="0.1.24" date="2026-12-21">
+      <en summary="In HTML content an em in a margin refers to the element's own font size.">An <tt>em</tt> in CSS refers to the font size of the element itself, except in <tt>font-size</tt>, where it refers to the parent's. Margins, paddings, borders, <tt>text-indent</tt>, <tt>letter-spacing</tt>, <tt>word-spacing</tt>, <tt>line-height</tt> and tab stops used the parent's size instead, so a heading with <tt>font-size: 2em; margin-top: .67em</tt> got the space of a heading half its size. Headings and other elements with a font size of their own now get more or less space above and below them, as in a browser.</en>
+    </entry>
+    <entry version="0.1.24" date="2026-12-21">
+      <en summary="A spot color no longer embeds a color profile.">A document with a color defined as <tt>model="spotcolor"</tt> loaded the default ICC profile and wrote it as the alternate color space of the spot color, which made the PDF about 1.8 MB larger. The alternate is now DeviceCMYK, or the CMYK output profile when the document has one, as under PDF/X. This also applies to the registration color of crop marks.</en>
+    </entry>
+    <entry version="0.1.24" date="2026-12-21">
+      <en summary="Every page has a resource dictionary.">A page with nothing but rules, boxes or vector graphics, without text and images, had no <tt>/Resources</tt> entry, which ISO 32000 requires. veraPDF reported that, and the colors on such a page counted as undefined under PDF/A and PDF/UA.</en>
+    </entry>
+    <entry version="0.1.24" date="2026-12-21">
+      <en summary="SVG images draw use elements and clip paths.">In an SVG image <tt>&lt;use&gt;</tt> elements and <tt>clip-path</tt> were ignored, so drawings with reused shapes or clipped parts came out incomplete, for example an SVG that a converter made from a PDF page. Both are drawn now. <tt>&lt;symbol&gt;</tt> and text in a <tt>&lt;clipPath&gt;</tt> are not supported.</en>
+    </entry>
+    <entry version="0.1.24" date="2026-12-21">
+      <en summary="An SVG file can be the background image of a page.">In the CSS of a document <tt>@page { background-image: url(letterhead.svg) }</tt> stopped with the error "unknown format"; only PDF and raster images worked. SVG files are now drawn on the sheet like a PDF, and SVG colors that name an <tt>@-bag-color</tt> take that color.</en>
+    </entry>
+    <entry version="0.1.24" date="2026-12-21">
+      <en summary="Page margin boxes combine the declarations of several @page rules.">A margin box such as <tt>@top-left</tt> declared in two <tt>@page</tt> rules took only the declarations of the last rule. They now cascade like the declarations of an element, so a page rule for a master page or for <tt>:first</tt> inherits the styling of the box from the general <tt>@page</tt> rule and changes only what it sets.</en>
+    </entry>
+    <entry version="0.1.24" date="2026-12-21">
+      <en summary="Padding on a page margin box moves its content.">The padding of a margin box was added around the box instead of inside it, so the text did not move and the box grew into the page area. The content of a margin box now sits inside its padding, for example <tt>@top-left { vertical-align: bottom; padding-bottom: 14mm }</tt> lifts the text 14mm above the bottom of the margin.</en>
+    </entry>
+    <entry version="0.1.24" date="2026-12-21">
+      <en summary="The footer of an HTML table split over pages is tagged on the last page.">Under PDF/UA every footer of a table in HTML content that ran over several pages was an untagged copy, also the one after the last row, so assistive technology following the structure tree could not reach the footer text. The footer on the last page now carries the tags; the repeated ones before a page break stay artifacts. The layout does not change.</en>
+    </entry>
     <entry version="0.1.23" date="2026-12-19">
       <en summary="HTML form controls become form fields of the PDF.">In HTML content <tt>&lt;input&gt;</tt>, <tt>&lt;select&gt;</tt> and <tt>&lt;textarea&gt;</tt> are now fields that can be filled in in a PDF viewer, with the name, the value and the size of the control and styled with CSS. Before, an <tt>&lt;input&gt;</tt> was left out and a <tt>&lt;select&gt;</tt> showed all its options in a row. With <tt>appearance: none</tt> a control is a box with its value and not a field. PDF/UA requires a <tt>&lt;label&gt;</tt> or an <tt>aria-label</tt> for every control, and PDF/X has no form fields.</en>
     </entry>
