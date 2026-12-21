@@ -193,7 +193,7 @@ Sets up a master page, see [Master Pages](/manual/page-layout/master-pages#page-
 | `bleed` | `auto` (the default) or a length of zero or more. How far the content may run past the trimmed sheet. The page grows by it on all sides and gets a BleedBox, the page background fills it. `auto` is 6pt with crop marks and 0 otherwise. Holds for the whole document, the rule of the first page decides | `bleed: 3mm;` |
 | `marks` | `none` (the default) or `crop`. Crop marks outside the bleed, on every plate including spot colors. `cross` warns and is ignored. Holds for the whole document, the rule of the first page decides | `marks: crop;` |
 | `background-color` | Color value, fills the sheet and its bleed | `background-color: #fafafa;` |
-| `background-image` | `url()` of an image or PDF file, scaled to the full sheet and its bleed on every page that uses this `@page` rule | `background-image: url("letterhead.pdf");` |
+| `background-image` | `url()` of an image, PDF or SVG file, scaled to the full sheet and its bleed on every page that uses this `@page` rule. SVG colors that name an `@-bag-color` take that color | `background-image: url("letterhead.pdf");` |
 | `-bag-line-grid` | Length above zero. The distance of the lines of the line grid on these pages, the one `line-snap` snaps to and `-bag-trace: linegrid` draws. Without it the grid takes the `line-height` of the running text. Has no effect in xts | `-bag-line-grid: 12pt;` |
 | `-bag-background-page` | Page number of a multi page PDF used as `background-image`, the default is 1 | `-bag-background-page: 2;` |
 
