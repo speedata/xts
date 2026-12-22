@@ -24,6 +24,24 @@
 -->
 <changelog xmlns="urn:speedata.de:2014/changelog">
   <chapter version="0.1">
+    <entry version="0.1.25" date="2026-12-22">
+      <en summary="CSS supports transform and transform-origin.">In HTML content <tt>transform</tt> takes the 2D functions <tt>translate()</tt>, <tt>rotate()</tt>, <tt>scale()</tt>, <tt>skew()</tt> with their X and Y variants and <tt>matrix()</tt>, on block elements, inline-blocks, tables, images, inline SVG and form controls; <tt>transform-origin</tt> sets the point they turn around. The transformation is purely visual: the box keeps its place and size, text stays text, and links and form fields cover the transformed area.</en>
+    </entry>
+    <entry version="0.1.25" date="2026-12-22">
+      <en summary="CSS supports display: inline-block.">In HTML content an element with <tt>display: inline-block</tt> is laid out as a block and sits in its line as one box, like an image: without a <tt>width</tt> as wide as its content, on the baseline of its last line, moved by <tt>vertical-align</tt>. The line never breaks inside it. With <tt>transform</tt> it is the way to turn a piece of running text.</en>
+    </entry>
+    <entry version="0.1.25" date="2026-12-22">
+      <en summary="In HTML content a link ends where its content ends.">An image, an inline-block or a <tt>&lt;span&gt;</tt> right after the text of a link, and a text without the link inside it, became part of the link area. The link annotation now covers the content of the link only.</en>
+    </entry>
+    <entry version="0.1.25" date="2026-12-21">
+      <en summary="CSS supports text-transform.">In HTML content <tt>text-transform</tt> takes <tt>none</tt>, <tt>uppercase</tt>, <tt>lowercase</tt> and <tt>capitalize</tt>, with the case mappings of the element's <tt>lang</tt>: <tt>ß</tt> becomes <tt>SS</tt>, a Turkish <tt>i</tt> becomes <tt>İ</tt>. Text extraction, copy and paste and the tags of a PDF/UA document read the source text: the transformed words are in marked content with an <tt>/ActualText</tt>. Synthesized small capitals carry the source text the same way and no longer extract as capitals.</en>
+    </entry>
+    <entry version="0.1.25" date="2026-12-21">
+      <en summary="CSS understands the units ex and ch.">A length in <tt>ex</tt> or <tt>ch</tt> was read as one <tt>em</tt>, so <tt>vertical-align: -0.5ex</tt> raised the text by the font size instead of lowering it. <tt>ex</tt> is now the x-height of the element's font, as the font declares it or else the height of its <tt>x</tt>, and <tt>ch</tt> the width of its zero; in <tt>font-size</tt> both refer to the parent's font. A length with a unit XTS does not know is ignored with a warning, as CSS ignores an invalid declaration, instead of becoming the font size.</en>
+    </entry>
+    <entry version="0.1.25" date="2026-12-21">
+      <en summary="In HTML content the horizontal margins of an inline element apply.">The <tt>margin-left</tt> and <tt>margin-right</tt> of an inline element such as <tt>&lt;span&gt;</tt> had no effect. They now add space before and after the element, and a negative margin moves the text next to it closer. The margins, the padding and the background of an inline element whose content has more than one part, text and a <tt>&lt;b&gt;</tt> for example, came around each part; they now come once around the whole element, as in a browser.</en>
+    </entry>
     <entry version="0.1.24" date="2026-12-21">
       <en summary="In HTML content an em in a margin refers to the element's own font size.">An <tt>em</tt> in CSS refers to the font size of the element itself, except in <tt>font-size</tt>, where it refers to the parent's. Margins, paddings, borders, <tt>text-indent</tt>, <tt>letter-spacing</tt>, <tt>word-spacing</tt>, <tt>line-height</tt> and tab stops used the parent's size instead, so a heading with <tt>font-size: 2em; margin-top: .67em</tt> got the space of a heading half its size. Headings and other elements with a font size of their own now get more or less space above and below them, as in a browser.</en>
     </entry>

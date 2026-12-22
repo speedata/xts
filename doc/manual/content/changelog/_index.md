@@ -9,6 +9,21 @@ weight: 60
 
 All user visible changes of XTS, newest first. The version at the top may not be released yet.
 
+## 0.1.25 (2026-12-22)
+
+- **CSS supports transform and transform-origin.**<br>
+  In HTML content `transform` takes the 2D functions `translate()`, `rotate()`, `scale()`, `skew()` with their X and Y variants and `matrix()`, on block elements, inline-blocks, tables, images, inline SVG and form controls; `transform-origin` sets the point they turn around. The transformation is purely visual: the box keeps its place and size, text stays text, and links and form fields cover the transformed area.
+- **CSS supports display: inline-block.**<br>
+  In HTML content an element with `display: inline-block` is laid out as a block and sits in its line as one box, like an image: without a `width` as wide as its content, on the baseline of its last line, moved by `vertical-align`. The line never breaks inside it. With `transform` it is the way to turn a piece of running text.
+- **In HTML content a link ends where its content ends.**<br>
+  An image, an inline-block or a `<span>` right after the text of a link, and a text without the link inside it, became part of the link area. The link annotation now covers the content of the link only.
+- **CSS supports text-transform.**<br>
+  In HTML content `text-transform` takes `none`, `uppercase`, `lowercase` and `capitalize`, with the case mappings of the element's `lang`: `ß` becomes `SS`, a Turkish `i` becomes `İ`. Text extraction, copy and paste and the tags of a PDF/UA document read the source text: the transformed words are in marked content with an `/ActualText`. Synthesized small capitals carry the source text the same way and no longer extract as capitals.
+- **CSS understands the units ex and ch.**<br>
+  A length in `ex` or `ch` was read as one `em`, so `vertical-align: -0.5ex` raised the text by the font size instead of lowering it. `ex` is now the x-height of the element's font, as the font declares it or else the height of its `x`, and `ch` the width of its zero; in `font-size` both refer to the parent's font. A length with a unit XTS does not know is ignored with a warning, as CSS ignores an invalid declaration, instead of becoming the font size.
+- **In HTML content the horizontal margins of an inline element apply.**<br>
+  The `margin-left` and `margin-right` of an inline element such as `<span>` had no effect. They now add space before and after the element, and a negative margin moves the text next to it closer. The margins, the padding and the background of an inline element whose content has more than one part, text and a `<b>` for example, came around each part; they now come once around the whole element, as in a browser.
+
 ## 0.1.24 (2026-12-21)
 
 - **In HTML content an em in a margin refers to the element's own font size.**<br>
