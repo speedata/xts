@@ -11,6 +11,8 @@ All user visible changes of XTS, newest first. The version at the top may not be
 
 ## 0.1.25 (2026-12-22)
 
+- **Ragged text evens out its edge and hyphenates.**<br>
+  In HTML content a ragged line (`text-align` left, right, center, start or end) filled its end with infinitely stretchable space, so every line that fit counted as perfect and ragged text was practically never hyphenated. The line breaker now evens out the ragged edge as LaTeX's ragged2e does and hyphenates where a line would otherwise leave a hole, so line breaks in ragged text change. The new property `-bag-ragged-stretch` sets how far the edge may move, `auto` (2em of the paragraph's font, the default) or a length; `none`, and `hyphens: none`, keep the previous behavior. Ragged text gets a hyphen penalty of 500 instead of 50 unless `-bag-linebreak-hyphen-penalty` is set. Justified text is unchanged.
 - **CSS supports transform and transform-origin.**<br>
   In HTML content `transform` takes the 2D functions `translate()`, `rotate()`, `scale()`, `skew()` with their X and Y variants and `matrix()`, on block elements, inline-blocks, tables, images, inline SVG and form controls; `transform-origin` sets the point they turn around. The transformation is purely visual: the box keeps its place and size, text stays text, and links and form fields cover the transformed area.
 - **CSS supports display: inline-block.**<br>

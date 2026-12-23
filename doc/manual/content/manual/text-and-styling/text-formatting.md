@@ -175,7 +175,7 @@ Force a line break with `<Br/>`:
 
 `text-align` sets how the lines of a paragraph are aligned. The default is `start`, which is left for left-to-right text.
 
-- With `left`, `right`, `center`, `start` or `end` the text is ragged: every line is set at its natural width, the word spaces keep their size, and a word that does not fit moves to the next line.
+- With `left`, `right`, `center`, `start` or `end` the text is ragged: every line is set at its natural width, the word spaces keep their size, and a word that does not fit moves to the next line. The line breaker evens out the ragged edge and hyphenates where a line would leave a hole; `-bag-ragged-stretch` sets how far the edge may move (default 2em, `none` for a free edge), and `hyphens: none` keeps short blocks such as addresses unhyphenated.
 - With `justify` the word spaces stretch and shrink so that every line but the last fills the measure. Only justified text uses the font expansion (`-bag-font-expansion`), which widens or narrows the glyphs a little to even out the spaces.
 
 ```xml

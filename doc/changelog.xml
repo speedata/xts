@@ -25,6 +25,9 @@
 <changelog xmlns="urn:speedata.de:2014/changelog">
   <chapter version="0.1">
     <entry version="0.1.25" date="2026-12-22">
+      <en summary="Ragged text evens out its edge and hyphenates.">In HTML content a ragged line (<tt>text-align</tt> left, right, center, start or end) filled its end with infinitely stretchable space, so every line that fit counted as perfect and ragged text was practically never hyphenated. The line breaker now evens out the ragged edge as LaTeX's ragged2e does and hyphenates where a line would otherwise leave a hole, so line breaks in ragged text change. The new property <tt>-bag-ragged-stretch</tt> sets how far the edge may move, <tt>auto</tt> (2em of the paragraph's font, the default) or a length; <tt>none</tt>, and <tt>hyphens: none</tt>, keep the previous behavior. Ragged text gets a hyphen penalty of 500 instead of 50 unless <tt>-bag-linebreak-hyphen-penalty</tt> is set. Justified text is unchanged.</en>
+    </entry>
+    <entry version="0.1.25" date="2026-12-22">
       <en summary="CSS supports transform and transform-origin.">In HTML content <tt>transform</tt> takes the 2D functions <tt>translate()</tt>, <tt>rotate()</tt>, <tt>scale()</tt>, <tt>skew()</tt> with their X and Y variants and <tt>matrix()</tt>, on block elements, inline-blocks, tables, images, inline SVG and form controls; <tt>transform-origin</tt> sets the point they turn around. The transformation is purely visual: the box keeps its place and size, text stays text, and links and form fields cover the transformed area.</en>
     </entry>
     <entry version="0.1.25" date="2026-12-22">
