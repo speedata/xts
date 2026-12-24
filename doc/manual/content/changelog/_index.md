@@ -11,6 +11,12 @@ All user visible changes of XTS, newest first. The version at the top may not be
 
 ## 0.1.26 (2026-12-23)
 
+- **A link over a line end gets one rectangle per line (boxes and glue v0.2.116).**<br>
+  A link whose text ran over a line end got one rectangle from its start on the first line to its end on the next, which covered the space between them and missed most of the link text. It is now split into one rectangle per line, around the text of that line; in a tagged PDF all parts belong to one `Link` structure element. A list item with an id set its destination twice, once before the marker and once before the text; it now has one, where the item begins.
+- **In HTML content a table with an id is a link destination.**<br>
+  A `<table id="…">` got no destination in the PDF, so a link to it led nowhere. The destination is now at the start of its first caption, or of its first row when it has none.
+- **A link to a destination that does not exist gets a warning (boxes and glue v0.2.116).**<br>
+  An internal link to a destination that the document does not have leads nowhere, and under PDF/UA-2 it has no structure destination, which veraPDF reports. XTS now warns once for each such destination name.
 - **Page floats and absolutely positioned elements go to the page of their place in the text ([htmlbag#142](https://github.com/boxesandglue/htmlbag/issues/142)).**<br>
   In HTML content an element with `float: top`, `float: bottom` or `position: absolute` between two blocks went to the page where the run of content it stood in began, without forced page breaks the first page. It now goes to the page that holds the block after it, or the block before it when it is the last one. A page float inside a paragraph goes to the page of its line instead of the page the paragraph starts on. Ids, headings and `string-set` inside such an element take that page too. An absolutely positioned element inside a running element comes on every page that shows the running element.
 - **CSS borders can be dashed and dotted ([htmlbag#141](https://github.com/boxesandglue/htmlbag/issues/141)).**<br>

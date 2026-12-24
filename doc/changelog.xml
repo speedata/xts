@@ -25,6 +25,15 @@
 <changelog xmlns="urn:speedata.de:2014/changelog">
   <chapter version="0.1">
     <entry version="0.1.26" date="2026-12-23">
+      <en summary="A link over a line end gets one rectangle per line (boxes and glue v0.2.116).">A link whose text ran over a line end got one rectangle from its start on the first line to its end on the next, which covered the space between them and missed most of the link text. It is now split into one rectangle per line, around the text of that line; in a tagged PDF all parts belong to one <tt>Link</tt> structure element. A list item with an id set its destination twice, once before the marker and once before the text; it now has one, where the item begins.</en>
+    </entry>
+    <entry version="0.1.26" date="2026-12-23">
+      <en summary="In HTML content a table with an id is a link destination.">A <tt>&lt;table id="…"&gt;</tt> got no destination in the PDF, so a link to it led nowhere. The destination is now at the start of its first caption, or of its first row when it has none.</en>
+    </entry>
+    <entry version="0.1.26" date="2026-12-23">
+      <en summary="A link to a destination that does not exist gets a warning (boxes and glue v0.2.116).">An internal link to a destination that the document does not have leads nowhere, and under PDF/UA-2 it has no structure destination, which veraPDF reports. XTS now warns once for each such destination name.</en>
+    </entry>
+    <entry version="0.1.26" date="2026-12-23">
       <en summary="Page floats and absolutely positioned elements go to the page of their place in the text (htmlbag#142).">In HTML content an element with <tt>float: top</tt>, <tt>float: bottom</tt> or <tt>position: absolute</tt> between two blocks went to the page where the run of content it stood in began, without forced page breaks the first page. It now goes to the page that holds the block after it, or the block before it when it is the last one. A page float inside a paragraph goes to the page of its line instead of the page the paragraph starts on. Ids, headings and <tt>string-set</tt> inside such an element take that page too. An absolutely positioned element inside a running element comes on every page that shows the running element.</en>
     </entry>
     <entry version="0.1.26" date="2026-12-23">
