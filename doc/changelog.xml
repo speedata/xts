@@ -24,6 +24,27 @@
 -->
 <changelog xmlns="urn:speedata.de:2014/changelog">
   <chapter version="0.1">
+    <entry version="0.1.26" date="2026-12-23">
+      <en summary="Page floats and absolutely positioned elements go to the page of their place in the text (htmlbag#142).">In HTML content an element with <tt>float: top</tt>, <tt>float: bottom</tt> or <tt>position: absolute</tt> between two blocks went to the page where the run of content it stood in began, without forced page breaks the first page. It now goes to the page that holds the block after it, or the block before it when it is the last one. A page float inside a paragraph goes to the page of its line instead of the page the paragraph starts on. Ids, headings and <tt>string-set</tt> inside such an element take that page too. An absolutely positioned element inside a running element comes on every page that shows the running element.</en>
+    </entry>
+    <entry version="0.1.26" date="2026-12-23">
+      <en summary="CSS borders can be dashed and dotted (htmlbag#141).">In HTML content a border with <tt>border-style: dashed</tt> or <tt>dotted</tt> was not drawn at all, on blocks as on table cells. Both are drawn now, dashes three times as long as the border is wide, dots round, on blocks, table cells, the table's own border and <tt>column-rule</tt>. <tt>double</tt>, <tt>groove</tt>, <tt>ridge</tt>, <tt>inset</tt> and <tt>outset</tt> are drawn solid with a warning instead of not at all.</en>
+    </entry>
+    <entry version="0.1.26" date="2026-12-23">
+      <en summary="CSS supports caption-side (htmlbag#140).">In HTML content a <tt>&lt;caption&gt;</tt> was always set above its table. With <tt>caption-side: bottom</tt>, on the caption or on the table, it follows the last rows. In a tagged PDF it is then the last child of the <tt>Table</tt> element, and a link to the table lands at its first row. The margins of a table and a forced page break before or after it now go outside its captions, above or below, as in a browser: a table's <tt>margin-top</tt> stood between a caption and the table.</en>
+    </entry>
+    <entry version="0.1.26" date="2026-12-23">
+      <en summary="CSS page margin boxes share the page sides, take width and text-align, and the side boxes are drawn (htmlbag#138).">Every box at the top or bottom of a page spanned the whole width of the page area and aligned its text by its name only. The boxes along a side now share it as CSS Paged Media 3 has it: a box alone takes the whole side, two boxes divide it by the width of their content, a center box stays centered. <tt>width</tt> (<tt>height</tt> at the sides) fixes the size of a box, <tt>text-align</tt> and <tt>vertical-align</tt> override the alignment the name gives. The boxes at the left and right side (<tt>@left-top</tt>, <tt>@right-middle</tt> and so on) were not drawn at all, and text in the corner boxes is aligned toward the page area. A border or background of a top or bottom box ends where the box now ends.</en>
+    </entry>
+    <entry version="0.1.26" date="2026-12-23">
+      <en summary="In HTML content string-set works on an absolutely positioned element.">The assignment of <tt>string-set</tt> on an element with <tt>position: absolute</tt> got lost, so <tt>string()</tt> in a page margin box stayed empty. It now counts on the page the element is painted on, after the assignments in the flow of that page (htmlbag#139).</en>
+    </entry>
+    <entry version="0.1.26" date="2026-12-23">
+      <en summary="The square list marker is filled.">In HTML content <tt>list-style-type: square</tt> gave a hollow square. The marker is now the filled ▪ (U+25AA), which most text fonts have.</en>
+    </entry>
+    <entry version="0.1.26" date="2026-12-23">
+      <en summary="In HTML content counter-reset reaches the following siblings.">A <tt>counter-reset</tt> only applied to the descendants of its element, so <tt>h1 { counter-reset: h2 }</tt> did not restart the numbering of the <tt>h2</tt> elements after the next <tt>h1</tt>. As in CSS Lists 3 the counter now also reaches the following siblings; a reset on a nested element starts a nested counter (htmlbag#137).</en>
+    </entry>
     <entry version="0.1.25" date="2026-12-22">
       <en summary="Ragged text evens out its edge and hyphenates.">In HTML content a ragged line (<tt>text-align</tt> left, right, center, start or end) filled its end with infinitely stretchable space, so every line that fit counted as perfect and ragged text was practically never hyphenated. The line breaker now evens out the ragged edge as LaTeX's ragged2e does and hyphenates where a line would otherwise leave a hole, so line breaks in ragged text change. The new property <tt>-bag-ragged-stretch</tt> sets how far the edge may move, <tt>auto</tt> (2em of the paragraph's font, the default) or a length; <tt>none</tt>, and <tt>hyphens: none</tt>, keep the previous behavior. Ragged text gets a hyphen penalty of 500 instead of 50 unless <tt>-bag-linebreak-hyphen-penalty</tt> is set. Justified text is unchanged.</en>
     </entry>

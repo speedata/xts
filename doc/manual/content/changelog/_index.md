@@ -9,6 +9,23 @@ weight: 60
 
 All user visible changes of XTS, newest first. The version at the top may not be released yet.
 
+## 0.1.26 (2026-12-23)
+
+- **Page floats and absolutely positioned elements go to the page of their place in the text ([htmlbag#142](https://github.com/boxesandglue/htmlbag/issues/142)).**<br>
+  In HTML content an element with `float: top`, `float: bottom` or `position: absolute` between two blocks went to the page where the run of content it stood in began, without forced page breaks the first page. It now goes to the page that holds the block after it, or the block before it when it is the last one. A page float inside a paragraph goes to the page of its line instead of the page the paragraph starts on. Ids, headings and `string-set` inside such an element take that page too. An absolutely positioned element inside a running element comes on every page that shows the running element.
+- **CSS borders can be dashed and dotted ([htmlbag#141](https://github.com/boxesandglue/htmlbag/issues/141)).**<br>
+  In HTML content a border with `border-style: dashed` or `dotted` was not drawn at all, on blocks as on table cells. Both are drawn now, dashes three times as long as the border is wide, dots round, on blocks, table cells, the table's own border and `column-rule`. `double`, `groove`, `ridge`, `inset` and `outset` are drawn solid with a warning instead of not at all.
+- **CSS supports caption-side ([htmlbag#140](https://github.com/boxesandglue/htmlbag/issues/140)).**<br>
+  In HTML content a `<caption>` was always set above its table. With `caption-side: bottom`, on the caption or on the table, it follows the last rows. In a tagged PDF it is then the last child of the `Table` element, and a link to the table lands at its first row. The margins of a table and a forced page break before or after it now go outside its captions, above or below, as in a browser: a table's `margin-top` stood between a caption and the table.
+- **CSS page margin boxes share the page sides, take width and text-align, and the side boxes are drawn ([htmlbag#138](https://github.com/boxesandglue/htmlbag/issues/138)).**<br>
+  Every box at the top or bottom of a page spanned the whole width of the page area and aligned its text by its name only. The boxes along a side now share it as CSS Paged Media 3 has it: a box alone takes the whole side, two boxes divide it by the width of their content, a center box stays centered. `width` (`height` at the sides) fixes the size of a box, `text-align` and `vertical-align` override the alignment the name gives. The boxes at the left and right side (`@left-top`, `@right-middle` and so on) were not drawn at all, and text in the corner boxes is aligned toward the page area. A border or background of a top or bottom box ends where the box now ends.
+- **In HTML content string-set works on an absolutely positioned element.**<br>
+  The assignment of `string-set` on an element with `position: absolute` got lost, so `string()` in a page margin box stayed empty. It now counts on the page the element is painted on, after the assignments in the flow of that page ([htmlbag#139](https://github.com/boxesandglue/htmlbag/issues/139)).
+- **The square list marker is filled.**<br>
+  In HTML content `list-style-type: square` gave a hollow square. The marker is now the filled ▪ (U+25AA), which most text fonts have.
+- **In HTML content counter-reset reaches the following siblings.**<br>
+  A `counter-reset` only applied to the descendants of its element, so `h1 { counter-reset: h2 }` did not restart the numbering of the `h2` elements after the next `h1`. As in CSS Lists 3 the counter now also reaches the following siblings; a reset on a nested element starts a nested counter ([htmlbag#137](https://github.com/boxesandglue/htmlbag/issues/137)).
+
 ## 0.1.25 (2026-12-22)
 
 - **Ragged text evens out its edge and hyphenates.**<br>

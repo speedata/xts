@@ -7,7 +7,9 @@
          header and footer live in the page margin, the grid stays free.
          Page 2 checks that counter(page) is final at shipout and that the
          @bottom-right box of the generic @page rule is merged into the
-         named rule. -->
+         named rule. @bottom-left and @bottom-right share the bottom margin
+         by the width of their text, so the rule above "xts" ends where its
+         box does. -->
 
     <StyleSheet>
         @page {

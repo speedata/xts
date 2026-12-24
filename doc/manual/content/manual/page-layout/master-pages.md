@@ -55,7 +55,7 @@ Combine master pages with positioning areas for complex layouts:
 
 ## Page setup from CSS
 
-The margins of a master page can also come from a CSS `@page` rule in a [StyleSheet](/reference/commands/stylesheet). The rule `@page name { ... }` belongs to the master page with the same `name`; the generic `@page { ... }` rule is the base for every master page. This is the place for static headers and footers, too: the page margin boxes `@top-left`, `@top-center`, `@top-right`, `@bottom-left`, `@bottom-center` and `@bottom-right` are placed in the page margin, outside the grid.
+The margins of a master page can also come from a CSS `@page` rule in a [StyleSheet](/reference/commands/stylesheet). The rule `@page name { ... }` belongs to the master page with the same `name`; the generic `@page { ... }` rule is the base for every master page. This is the place for static headers and footers, too: the page margin boxes `@top-left`, `@top-center`, `@top-right`, `@bottom-left`, `@bottom-center`, `@bottom-right`, the boxes at the sides such as `@left-middle` and the corner boxes are placed in the page margin, outside the grid. The boxes along a side share it by the width of their content, `width` fixes the size of a box and `text-align` overrides the alignment the name gives.
 
 ```xml
 <StyleSheet>
